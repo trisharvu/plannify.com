@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plannify: Academic workload, made visible</title>
+<!-- Web fonts are optional: offline the browser simply uses its default fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+ <div class="logo"><span class="mark">P</span><span>Plann<b>i</b>fy</span></div>
+ <div class="row" style="margin:0"><span class="hint msg" id="saved">Saved on this device</span><button class="btn ghost" data-act="export">Export CSV</button><button class="btn ghost" data-act="import">Import CSV</button><button class="btn ghost" data-act="theme" id="thm">Dark mode</button><button class="btn ghost" data-act="sample">Load sample data</button><button class="btn ghost" data-act="clear">Clear all</button><input type="file" id="file" accept=".csv,text/csv" multiple hidden></div>
+</div>
+<section class="hero">
+ <div><h1>Your week, untangled.</h1><p>One calm place for every assignment, exam, lab, and project. Now with study sessions and progress you can see.</p></div>
+ <div class="stats" id="stats"></div>
+</section>
+<div class="overall" id="overall"></div>
+<section class="dash">
+<div class="panel"><h2>Focus timer</h2><div class="modes"><button class="chip on" data-m="focus">Focus 25</button><button class="chip" data-m="short">Short 5</button><button class="chip" data-m="long">Long 15</button></div><div class="ringw"><svg viewBox="0 0 120 120" width="150" height="150"><defs><linearGradient id="rg"><stop offset="0" stop-color="#8B7CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle cx="60" cy="60" r="54" fill="none" stroke="var(--track)" stroke-width="9"/><circle id="ring" cx="60" cy="60" r="54" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" transform="rotate(-90 60 60)"/></svg><div class="tm" id="tm">25:00</div></div><div class="row" style="justify-content:center;margin:0"><button class="btn" id="tgo">Start</button><button class="btn ghost" id="trs">Reset</button></div></div>
+<div class="panel"><h2>Study streak</h2><div class="big"><span id="sk">0</span> <small>days</small></div><div class="week" id="wk"></div><div class="hint">Finish a focus timer or tick a study session to keep your streak going.</div></div>
+<div class="panel quote"><h2>Daily boost</h2><p id="q"></p><button class="chip" id="nq">New quote</button></div>
+</section>
+<div class="grid" style="margin-top:24px">
+ <aside>
+  <div class="panel">
+   <h2>New deadline</h2>
+   <form id="f" onsubmit="return false">
+    <label for="title">Task title</label><input type="text" id="title" required>
+    <label for="subj">Subject name</label><input type="text" id="subj">
+    <div class="two"><div><label for="cat">Category</label><select id="cat"></select></div>
+    <div><label for="src">Source</label><select id="src"></select></div></div>
+    <label for="due">Due date and time</label><input type="datetime-local" id="due" required>
+    <label for="eff">Effort / importance: <b id="effv">3</b> / 5</label><input type="range" id="eff" min="1" max="5" value="3">
+    <label for="hrs">Estimated hours</label><input type="number" id="hrs" min="0.5" step="0.5" value="2">
+    <div class="hint">Auto-filled from category and effort. Change it if this task needs more or less time.</div>
+    <div class="row"><button class="btn" id="add">Add deadline</button></div>
+   </form>
+  </div>
+  <div class="panel"><h2>Workload by category</h2><div id="chart"></div></div>
+  <div class="panel"><div class="calh"><button class="chip" id="cp" aria-label="Previous month">&lsaquo;</button><h2 id="cm"></h2><button class="chip" id="cn" aria-label="Next month">&rsaquo;</button></div><div class="cal" id="cal"></div><div id="cd"></div><div class="hint">Pink dot: deadline. Purple dot: planned study session.</div></div>
+ </aside>
+ <main>
+  <div class="panel next"><h2>Your deadlines</h2><ul class="dl" id="dl"></ul><h2 style="margin-top:22px">Your plan: finish first</h2><ol id="next" style="padding-left:20px;margin:0"></ol></div>
+  <div class="filters"><select id="fc" aria-label="Filter by category"></select>
+  <select id="fs" aria-label="Filter by platform"></select></div>
+  <div id="list"></div>
+ </main>
+</div>
+</div>
+<script src="js/utils.js"></script>
+<script src="js/csv.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components/form.js"></script>
+<script src="js/components/dashboard.js"></script>
+<script src="js/components/tasks.js"></script>
+<script src="js/components/calendar.js"></script>
+<script src="js/components/timer.js"></script>
+<script src="js/components/widgets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
